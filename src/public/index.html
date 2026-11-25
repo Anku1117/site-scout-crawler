@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Explore the pages, titles, text, and links on a public website.">
+    <title>Site Scout — website crawler</title>
+    <link rel="stylesheet" href="/app.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Site Scout home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>site scout</span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> A polite website crawler</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> WEBSITE EXPLORER</p>
+          <h1 id="page-title">Get to know<br>any <span>website.</span></h1>
+          <p class="intro">Enter a public website URL. Site Scout follows its pages and brings back the titles, readable text, and links in one clear view.</p>
+          <div class="trust-note"><span class="shield" aria-hidden="true">✓</span><span>Respects robots.txt · Stays on one website · Takes it one page at a time</span></div>
+        </div>
+
+        <form id="crawl-form" class="crawl-form">
+          <label for="url-input">Website URL</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">↗</span>
+            <input id="url-input" name="url" type="url" placeholder="https://example.com" autocomplete="url" required>
+          </div>
+          <div class="form-bottom">
+            <label class="page-limit" for="max-pages">
+              <span>Pages to explore</span>
+              <select id="max-pages" name="maxPages">
+                <option value="5">5 pages</option>
+                <option value="10" selected>10 pages</option>
+                <option value="15">15 pages</option>
+                <option value="25">25 pages</option>
+              </select>
+            </label>
+            <button id="submit-button" type="submit"><span>Explore site</span><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="form-hint">Only crawl websites you own or have permission to access.</p>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="results-section" class="results-section" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> CRAWL RESULTS</p><h2 id="results-title">Your site, explored.</h2></div>
+          <button id="new-crawl" class="text-button" type="button">New crawl <span aria-hidden="true">↗</span></button>
+        </div>
+        <div id="summary" class="summary"></div>
+        <div id="pages-list" class="pages-list"></div>
+      </section>
+    </main>
+
+    <footer><span>Site Scout</span><span>Thoughtful crawling for the open web.</span></footer>
+  </body>
+</html>

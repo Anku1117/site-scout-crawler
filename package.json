@@ -1,0 +1,15 @@
+{
+  "name": "beginner-friendly-site-crawler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A polite, single-site web crawler with a browser interface and CLI",
+  "scripts": {
+    "start": "node src/server.js",
+    "crawl": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
